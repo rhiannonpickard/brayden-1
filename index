@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Brayden ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: rgba(255,255,255,0.15);
+      animation: float 10s linear infinite;
+      font-size: 20px;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .hero {
+      max-width: 900px;
+      animation: fadeIn 2s ease;
+    }
+
+    .hero h1 {
+      font-size: 6rem;
+      font-family: 'Great Vibes', cursive;
+      color: #ffb6d9;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px rgba(255,182,217,0.6);
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 40px;
+    }
+
+    .love-btn {
+      display: inline-block;
+      padding: 16px 40px;
+      background: linear-gradient(45deg, #ff4b91, #ff85b3);
+      border-radius: 50px;
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: 0.3s ease;
+      box-shadow: 0 10px 30px rgba(255,75,145,0.4);
+    }
+
+    .love-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 15px 40px rgba(255,75,145,0.5);
+    }
+
+    section {
+      padding: 100px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 60px;
+      color: #ffd3e8;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .reason-card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 25px;
+      padding: 35px;
+      transition: 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .reason-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .reason-card h3 {
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+      color: #ffb6d9;
+    }
+
+    .reason-card p {
+      color: rgba(255,255,255,0.85);
+      line-height: 1.7;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .timeline-item {
+      background: rgba(255,255,255,0.08);
+      border-left: 5px solid #ff85b3;
+      padding: 30px;
+      border-radius: 20px;
+      transition: 0.3s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(8px);
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 10px;
+      color: #ffd3e8;
+    }
+
+    .letter {
+      background: rgba(255,255,255,0.08);
+      padding: 50px;
+      border-radius: 30px;
+      max-width: 900px;
+      margin: auto;
+      line-height: 2;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.92);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 25px;
+      transition: 0.4s ease;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.95rem;
+    }
+
+    .music-player {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 768px) {
+      .hero h1 {
+        font-size: 4rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      .section-title {
+        font-size: 2.3rem;
+      }
+
+      .letter {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <header>
+    <div class="hero">
+      <h1>Brayden ❤️</h1>
+      <p>
+        This website is just a tiny reminder of how much you mean to me.
+        Every moment with you feels like home, and I never want to stop making memories with you.
+      </p>
+
+      <a href="#love" class="love-btn">See Why I Love You</a>
+    </div>
+  </header>
+
+  <section id="love">
+    <h2 class="section-title">Reasons I Love You</h2>
+
+    <div class="reasons-grid">
+      <div class="reason-card">
+        <h3>Your Smile</h3>
+        <p>
+          Your smile instantly makes everything better. No matter how stressful life gets,
+          seeing you happy makes me happy too.
+        </p>
+      </div>
+
+      <div class="reason-card">
+        <h3>Your Heart</h3>
+        <p>
+          You care so deeply about the people around you, and your kindness is one of the many reasons I admire you.
+        </p>
+      </div>
+
+      <div class="reason-card">
+        <h3>You Make Me Feel Safe</h3>
+        <p>
+          Being with you feels peaceful. You make me feel protected, understood, and loved.
+        </p>
+      </div>
+
+      <div class="reason-card">
+        <h3>Our Memories</h3>
+        <p>
+          Every laugh, every late-night conversation, every little moment with you means everything to me.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Our Story</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>The Day We Met</h3>
+        <p>
+          The beginning of something I never knew would become so important to me.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Our First Real Connection</h3>
+        <p>
+          When I realized talking to you felt different — easy, comforting, and exciting all at once.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Falling For You</h3>
+        <p>
+          Somewhere between the laughs and memories, you became my favorite person.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Forever</h3>
+        <p>
+          No matter what happens in life, I want us to keep building memories together.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">A Letter For You</h2>
+
+    <div class="letter">
+      Dear Brayden,<br><br>
+
+      I don’t think I could ever fully explain how much you mean to me.
+      You’ve brought so much happiness, comfort, and love into my life.
+      Thank you for always being there for me, making me laugh, supporting me,
+      and loving me in ways I never thought possible.
+
+      <br><br>
+
+      You are genuinely one of the best things that has ever happened to me.
+      I love the way you make ordinary moments feel special.
+      I love the memories we’ve made and the future we’re building together.
+
+      <br><br>
+
+      No matter where life takes us, I’ll always choose you.
+
+      <br><br>
+
+      Love always,<br>
+      Rhiannon ❤️
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Our Gallery</h2>
+
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1200&auto=format&fit=crop" alt="Couple Photo">
+
+      <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=1200&auto=format&fit=crop" alt="Love">
+
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop" alt="Memory">
+
+      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop" alt="Together">
+    </div>
+  </section>
+
+  <footer>
+    Made with love for Brayden ❤️<br>
+    Forever yours.
+  </footer>
+
+  <div class="music-player">
+    <audio controls autoplay loop>
+      <source src="YOUR-SONG.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    const heartsContainer = document.getElementById('hearts');
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 5 + Math.random() * 8 + 's';
+      heart.style.fontSize = 10 + Math.random() * 30 + 'px';
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 12000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
